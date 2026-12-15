@@ -1,7 +1,8 @@
 # Runs inside the official ruby image (it ships gcc and make, which the native
-# extension needs), on the moving tag for each line the gem supports so the
-# matrix follows the newest patch of both. Gems are cached in a per-Ruby
-# volume under the runner's cache dir since both jobs run concurrently.
+# extension needs), on the moving tag for each stable line the gem supports so
+# the matrix follows the newest patch. 4.1 is still a preview, so it carries its
+# exact tag until a moving one exists. Gems are cached in a per-Ruby
+# volume under the runner's cache dir since the matrix jobs run concurrently.
 name: CI
 
 on:
@@ -17,7 +18,7 @@ jobs:
   test:
     strategy:
       matrix:
-        ruby: ["3.4", "4.0"]
+        ruby: ["3.4", "4.0", "4.1.0-preview2"]
     runs-on: docker
     container:
       image: docker.io/library/ruby:${{ matrix.ruby }}
@@ -39,7 +40,7 @@ jobs:
     name: Lint workflows
     runs-on: docker
     container:
-      image: docker.io/library/ruby:4.0
+      image: docker.io/library/ruby:4.1.0-preview2
     timeout-minutes: 5
     steps:
       - name: Check out
