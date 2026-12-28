@@ -18,7 +18,7 @@ jobs:
   test:
     strategy:
       matrix:
-        ruby: ["3.4", "4.0", "4.1.0-preview2"]
+        ruby: ["3.4", "4.0", "4.1.0"]
     runs-on: docker
     container:
       image: docker.io/library/ruby:${{ matrix.ruby }}
@@ -40,7 +40,7 @@ jobs:
     name: Lint workflows
     runs-on: docker
     container:
-      image: docker.io/library/ruby:4.1.0-preview2
+      image: docker.io/library/ruby:4.1.0
     timeout-minutes: 5
     steps:
       - name: Check out
